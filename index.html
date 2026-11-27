@@ -269,6 +269,12 @@
       color: var(--muted);
     }
 
+    .button-clear {
+      padding-right: 13px;
+      padding-left: 13px;
+      color: var(--muted);
+    }
+
     .status-message {
       min-height: 1em;
       margin-left: auto;
@@ -713,13 +719,14 @@
         <div class="editor">
           <div class="editor-label-row">
             <label for="result-text">PlainSpeak version</label>
-            <span class="word-count" id="output-count">0 words</span>
+            <span class="word-count" id="output-count" aria-live="polite">0 words</span>
           </div>
           <textarea id="result-text" placeholder="Your humanised text will appear here." readonly aria-live="polite"></textarea>
         </div>
       </div>
       <div class="tool-actions">
         <button class="button-primary" id="humanise-button" type="button">Humanise Text</button>
+        <button class="button-clear" id="clear-button" type="button">Clear</button>
         <button id="copy-button" type="button" disabled>Copy Result</button>
         <button class="button-quiet" id="sample-button" type="button">Load Sample AI Text</button>
         <span class="status-message" id="status-message" role="status" aria-live="polite"></span>
@@ -755,11 +762,13 @@
     const inputCount = document.querySelector("#input-count");
     const outputCount = document.querySelector("#output-count");
     const humaniseButton = document.querySelector("#humanise-button");
+    const clearButton = document.querySelector("#clear-button");
     const copyButton = document.querySelector("#copy-button");
     const sampleButton = document.querySelector("#sample-button");
     const badgeList = document.querySelector("#badge-list");
     const changeList = document.querySelector("#change-list");
     const statusMessage = document.querySelector("#status-message");
+    let copyResetTimer = null;
 
     const buzzwordReplacements = [
       { pattern: /\bdelving into\b/gi, replacement: "looking into", label: "delving into" },
@@ -1017,8 +1026,47 @@
     }
 
     function updateWordCounts() {
-      inputCount.textContent = `${formatCount(countWords(sourceText.value))} words`;
-      outputCount.textContent = `${formatCount(countWords(resultText.value))} words`;
+      const inputWords = countWords(sourceText.value);
+      const outputWords = countWords(resultText.value);
+      inputCount.textContent = `${formatCount(inputWords)} words`;
+
+      if (resultText.value) {
+        const trimmedPercentage = inputWords
+          ? Math.max(0, Math.round(((inputWords - outputWords) / inputWords) * 100))
+          : 0;
+        outputCount.textContent = `${formatCount(outputWords)} words · ${formatCount(trimmedPercentage)}% tighter`;
+      } else {
+        outputCount.textContent = `${formatCount(outputWords)} words`;
+      }
+    }
+
+    function resetCopyButton() {
+      if (copyResetTimer !== null) {
+        window.clearTimeout(copyResetTimer);
+        copyResetTimer = null;
+      }
+      copyButton.textContent = "Copy Result";
+    }
+
+    function clearTool() {
+      resetCopyButton();
+      sourceText.value = "";
+      resultText.value = "";
+      copyButton.disabled = true;
+      badgeList.replaceChildren();
+      changeList.replaceChildren();
+
+      const badge = document.createElement("li");
+      badge.textContent = "No giveaways checked yet";
+      badgeList.append(badge);
+
+      const entry = document.createElement("li");
+      entry.textContent = "Your edits will be listed here, so you can see exactly what changed.";
+      changeList.append(entry);
+
+      statusMessage.textContent = "";
+      updateWordCounts();
+      sourceText.focus();
     }
 
     function runHumaniser() {
@@ -1030,6 +1078,7 @@
       }
 
       const result = humanise(original);
+      resetCopyButton();
       resultText.value = result.output;
       renderChanges(result.stats, result.changes);
       updateWordCounts();
@@ -1038,6 +1087,7 @@
     }
 
     sourceText.addEventListener("input", () => {
+      resetCopyButton();
       updateWordCounts();
       resultText.value = "";
       copyButton.disabled = true;
@@ -1054,6 +1104,7 @@
     });
 
     humaniseButton.addEventListener("click", runHumaniser);
+    clearButton.addEventListener("click", clearTool);
 
     sampleButton.addEventListener("click", () => {
       sourceText.value = [
@@ -1084,7 +1135,11 @@
           if (!copied) throw new Error("Copy command was not available.");
         }
         statusMessage.textContent = "Result copied.";
+        resetCopyButton();
+        copyButton.textContent = "Copied!";
+        copyResetTimer = window.setTimeout(resetCopyButton, 2000);
       } catch {
+        resetCopyButton();
         statusMessage.textContent = "Could not copy automatically. Select the result and copy it.";
       }
     });
