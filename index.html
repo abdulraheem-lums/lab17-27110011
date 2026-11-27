@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F7F4">
+  <meta name="description" content="Make AI-written text sound clear, direct, and human.">
+  <title>PlainSpeak | Write like a person, not a prompt.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #1A1A1A;
+      --muted: #696962;
+      --accent: #2D5A27;
+      --highlight: #E8F0E6;
+      --line: #E2E0D8;
+      --radius: 8px;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--paper);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner,
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      gap: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--ink);
+    }
+
+    main {
+      padding: 72px 0 80px;
+    }
+
+    .hero {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(48px, 7vw, 76px);
+      line-height: 0.98;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .tool-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .tool-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tool-heading h2 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .local-note {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .editors {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .editor {
+      min-width: 0;
+      padding: 20px 22px 16px;
+    }
+
+    .editor + .editor {
+      border-left: 1px solid var(--line);
+    }
+
+    .editor-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .editor label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .word-count {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 285px;
+      padding: 0;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 14px/1.8 "Inter", sans-serif;
+    }
+
+    textarea::placeholder {
+      color: #92928A;
+      opacity: 1;
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    textarea[readonly] {
+      color: #41413B;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: #FCFBF9;
+    }
+
+    button {
+      min-height: 42px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 12px "Inter", sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .button-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .button-primary:hover:not(:disabled) {
+      border-color: #21451D;
+      background: #21451D;
+    }
+
+    .button-quiet {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .status-message {
+      min-height: 1em;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .results-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin-top: 26px;
+    }
+
+    .result-section {
+      min-width: 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-section h2 {
+      margin: 0 0 13px;
+      font-size: 21px;
+    }
+
+    .badge-list,
+    .change-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .badge-list li {
+      padding: 7px 10px;
+      border: 1px solid #D6E4D2;
+      border-radius: var(--radius);
+      background: var(--highlight);
+      color: #294D25;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .change-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .change-list li,
+    .empty-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .change-list li::before {
+      margin-right: 8px;
+      color: var(--accent);
+      content: "•";
+    }
+
+    .empty-note {
+      margin: 0;
+    }
+
+    footer {
+      padding: 22px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .replay-intro {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    #intro-overlay {
+      position: fixed;
+      z-index: 10000;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      inset: 0;
+      background: var(--paper);
+      opacity: 1;
+    }
+
+    #intro-overlay[hidden] {
+      display: none;
+    }
+
+    #intro-overlay.is-active {
+      animation: overlay-exit 600ms ease-in 2600ms both;
+    }
+
+    .intro-visual {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: min(480px, 90vw);
+      transform: translate(-50%, -50%);
+    }
+
+    .intro-visual svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
+    #intro-human {
+      animation: human-kick 1400ms ease-in-out both;
+      transform-box: view-box;
+      transform-origin: 94px 78px;
+    }
+
+    #intro-kick-leg {
+      animation: kick-leg 1400ms cubic-bezier(0.5, 0, 0.7, 1) both;
+      transform-box: view-box;
+      transform-origin: 94px 78px;
+    }
+
+    #intro-robot {
+      animation: robot-flight 1400ms cubic-bezier(0.4, 0, 0.8, 1) both;
+      transform-box: view-box;
+      transform-origin: 168px 84px;
+    }
+
+    #intro-spark {
+      animation: impact-spark 1400ms ease-out both;
+      transform-box: view-box;
+      transform-origin: 145px 84px;
+    }
+
+    .intro-copy {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(90vw, 600px);
+      opacity: 0;
+      text-align: center;
+      transform: translate(-50%, calc(-50% + 28px));
+      animation: brand-rise 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) 1400ms both;
+    }
+
+    .intro-brand-name {
+      margin: 0;
+      font: 500 clamp(54px, 10vw, 82px)/0.95 "Newsreader", Georgia, serif;
+      letter-spacing: -0.06em;
+    }
+
+    .intro-brand-name span {
+      color: var(--accent);
+    }
+
+    .intro-tagline {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .skip-intro {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      min-width: 62px;
+      min-height: 40px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font: 600 12px "Inter", sans-serif;
+      cursor: pointer;
+    }
+
+    .skip-intro:hover {
+      border-color: var(--accent);
+    }
+
+    .skip-intro:focus-visible,
+    .replay-intro:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @keyframes human-kick {
+      0%, 28% {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+      }
+
+      45% {
+        transform: translateX(-8px) rotate(-7deg);
+      }
+
+      63% {
+        transform: translateX(12px) rotate(4deg);
+      }
+
+      82% {
+        opacity: 1;
+        transform: translateX(12px) rotate(0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(4px);
+      }
+    }
+
+    @keyframes kick-leg {
+      0%, 35% {
+        transform: rotate(0);
+      }
+
+      48% {
+        transform: rotate(28deg);
+      }
+
+      68%, 82% {
+        transform: rotate(-60deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(-60deg);
+      }
+    }
+
+    @keyframes robot-flight {
+      0%, 43% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0);
+      }
+
+      50% {
+        transform: translate(-3px, 1px) rotate(-8deg);
+      }
+
+      65% {
+        transform: translate(28px, -20px) rotate(80deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(520px, -75px) rotate(660deg);
+      }
+    }
+
+    @keyframes impact-spark {
+      0%, 51%, 84%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+
+      58% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+
+      70% {
+        opacity: 0;
+        transform: scale(0.65);
+      }
+    }
+
+    @keyframes brand-rise {
+      from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 28px));
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    @keyframes overlay-exit {
+      to {
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(100% - 32px, 520px);
+      }
+
+      .topbar {
+        height: 66px;
+      }
+
+      main {
+        padding: 52px 0 58px;
+      }
+
+      .hero {
+        margin-bottom: 30px;
+      }
+
+      .hero-copy {
+        font-size: 14px;
+      }
+
+      .tool-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px;
+      }
+
+      .editors,
+      .results-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .editor {
+        padding: 18px 16px 14px;
+      }
+
+      .editor + .editor {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      textarea {
+        min-height: 210px;
+      }
+
+      .tool-actions {
+        padding: 14px 16px;
+      }
+
+      .status-message {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .results-meta {
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .shell {
+        width: calc(100% - 24px);
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .tool-actions button {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #intro-overlay.is-active,
+      #intro-human,
+      #intro-kick-leg,
+      #intro-robot,
+      #intro-spark,
+      .intro-copy {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="PlainSpeak introduction" aria-hidden="true" hidden>
+    <button class="skip-intro" id="skip-intro" type="button">Skip</button>
+    <div class="intro-visual" aria-hidden="true">
+      <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <g id="intro-human" fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+          <circle cx="94" cy="27" r="10" fill="#2D5A27" stroke="none"/>
+          <path d="M94 41V78M94 52L75 66M94 52L111 60M94 78L78 105"/>
+          <path id="intro-kick-leg" d="M94 78L94 128"/>
+        </g>
+        <g id="intro-robot" stroke="#2D5A27" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="150" y="65" width="36" height="38" rx="8" fill="#E8F0E6" stroke-width="3"/>
+          <path d="M168 65V57M163 57H173M156 108L152 115M180 108L184 115" fill="none" stroke-width="3"/>
+          <circle cx="161" cy="81" r="2.5" fill="#1A1A1A" stroke="none"/>
+          <circle cx="175" cy="81" r="2.5" fill="#1A1A1A" stroke="none"/>
+          <path d="M160 91H176" fill="none" stroke-width="2.5"/>
+        </g>
+        <g id="intro-spark" fill="none" stroke="#2D5A27" stroke-linecap="round" stroke-width="3">
+          <path d="M145 70V62M145 98V106M131 84H123M159 84H167M135 74L129 68M155 94L161 100M155 74L161 68M135 94L129 100"/>
+        </g>
+      </svg>
+    </div>
+    <div class="intro-copy">
+      <p class="intro-brand-name">Plain<span>Speak</span></p>
+      <p class="intro-tagline">Write like a person, not a prompt.</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="index.html" aria-label="PlainSpeak home">Plain<span>Speak</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="rules.html">Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">A clearer kind of writing tool</p>
+      <h1 id="page-title">Write like a person, not a prompt.</h1>
+      <p class="hero-copy">Trim the telltale phrasing. Keep your point. PlainSpeak works right here in your browser, with no account or API key.</p>
+    </section>
+
+    <section class="tool-card" aria-labelledby="tool-title">
+      <div class="tool-heading">
+        <h2 id="tool-title">Make it sound human</h2>
+        <span class="local-note">Your text stays in this browser</span>
+      </div>
+      <div class="editors">
+        <div class="editor">
+          <div class="editor-label-row">
+            <label for="source-text">Your text</label>
+            <span class="word-count" id="input-count">0 words</span>
+          </div>
+          <textarea id="source-text" placeholder="Paste your text here, or load a sample to see how it works." spellcheck="true"></textarea>
+        </div>
+        <div class="editor">
+          <div class="editor-label-row">
+            <label for="result-text">PlainSpeak version</label>
+            <span class="word-count" id="output-count">0 words</span>
+          </div>
+          <textarea id="result-text" placeholder="Your humanised text will appear here." readonly aria-live="polite"></textarea>
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button class="button-primary" id="humanise-button" type="button">Humanise Text</button>
+        <button id="copy-button" type="button" disabled>Copy Result</button>
+        <button class="button-quiet" id="sample-button" type="button">Load Sample AI Text</button>
+        <span class="status-message" id="status-message" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <section class="result-section" aria-labelledby="flags-title">
+        <h2 id="flags-title">What we caught</h2>
+        <ul class="badge-list" id="badge-list" aria-live="polite">
+          <li>No giveaways checked yet</li>
+        </ul>
+      </section>
+      <section class="result-section" aria-labelledby="changelog-title">
+        <h2 id="changelog-title">Change log</h2>
+        <ul class="change-list" id="change-list" aria-live="polite">
+          <li>Your edits will be listed here, so you can see exactly what changed.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>PlainSpeak. Clear writing, less noise.</span>
+      <a class="replay-intro" id="replay-intro" href="#replay-intro">Replay Intro</a>
+    </div>
+  </footer>
+
+  <script>
+    const sourceText = document.querySelector("#source-text");
+    const resultText = document.querySelector("#result-text");
+    const inputCount = document.querySelector("#input-count");
+    const outputCount = document.querySelector("#output-count");
+    const humaniseButton = document.querySelector("#humanise-button");
+    const copyButton = document.querySelector("#copy-button");
+    const sampleButton = document.querySelector("#sample-button");
+    const badgeList = document.querySelector("#badge-list");
+    const changeList = document.querySelector("#change-list");
+    const statusMessage = document.querySelector("#status-message");
+
+    const buzzwordReplacements = [
+      { pattern: /\bdelving into\b/gi, replacement: "looking into", label: "delving into" },
+      { pattern: /\bdelved into\b/gi, replacement: "looked into", label: "delved into" },
+      { pattern: /\bdelves into\b/gi, replacement: "looks into", label: "delves into" },
+      { pattern: /\bdelve into\b/gi, replacement: "look into", label: "delve into" },
+      { pattern: /\bdelving\b/gi, replacement: "exploring", label: "delving" },
+      { pattern: /\bdelved\b/gi, replacement: "explored", label: "delved" },
+      { pattern: /\bdelves\b/gi, replacement: "explores", label: "delves" },
+      { pattern: /\bdelve\b/gi, replacement: "explore", label: "delve" },
+      { pattern: /\btapestries\b/gi, replacement: "mixes", label: "tapestries" },
+      { pattern: /\btapestry\b/gi, replacement: "mix", label: "tapestry" },
+      { pattern: /\btestaments to\b/gi, replacement: "proofs of", label: "testaments to" },
+      { pattern: /\btestaments\b/gi, replacement: "proofs", label: "testaments" },
+      { pattern: /\ba testament to\b/gi, replacement: "proof of", label: "a testament to" },
+      { pattern: /\btestament to\b/gi, replacement: "evidence of", label: "testament to" },
+      { pattern: /\btestament\b/gi, replacement: "evidence", label: "testament" },
+      { pattern: /\bcrucial\b/gi, replacement: "important", label: "crucial" },
+      { pattern: /\bmoreover\b/gi, replacement: "also", label: "moreover" },
+      { pattern: /\bunderscores\b/gi, replacement: "highlights", label: "underscores" },
+      { pattern: /\bunderscored\b/gi, replacement: "highlighted", label: "underscored" },
+      { pattern: /\bunderscoring\b/gi, replacement: "highlighting", label: "underscoring" },
+      { pattern: /\bunderscore\b/gi, replacement: "highlight", label: "underscore" }
+    ];
+
+    const contractions = [
+      { pattern: /\bin order to\b/gi, replacement: "to", label: "in order to" },
+      { pattern: /\bcannot\b/gi, replacement: "can't", label: "cannot" },
+      { pattern: /\bit is\b/gi, replacement: "it's", label: "it is" },
+      { pattern: /\bdo not\b/gi, replacement: "don't", label: "do not" },
+      { pattern: /\bdoes not\b/gi, replacement: "doesn't", label: "does not" },
+      { pattern: /\bdid not\b/gi, replacement: "didn't", label: "did not" },
+      { pattern: /\bis not\b/gi, replacement: "isn't", label: "is not" },
+      { pattern: /\bare not\b/gi, replacement: "aren't", label: "are not" },
+      { pattern: /\bwas not\b/gi, replacement: "wasn't", label: "was not" },
+      { pattern: /\bwere not\b/gi, replacement: "weren't", label: "were not" },
+      { pattern: /\bwill not\b/gi, replacement: "won't", label: "will not" },
+      { pattern: /\bwould not\b/gi, replacement: "wouldn't", label: "would not" },
+      { pattern: /\bshould not\b/gi, replacement: "shouldn't", label: "should not" },
+      { pattern: /\bcould not\b/gi, replacement: "couldn't", label: "could not" },
+      { pattern: /\bhave not\b/gi, replacement: "haven't", label: "have not" },
+      { pattern: /\bhas not\b/gi, replacement: "hasn't", label: "has not" },
+      { pattern: /\bhad not\b/gi, replacement: "hadn't", label: "had not" }
+    ];
+
+    function countWords(text) {
+      const words = text.trim().match(/\S+/g);
+      return words ? words.length : 0;
+    }
+
+    function formatCount(count) {
+      return new Intl.NumberFormat("en-US").format(count);
+    }
+
+    function preserveCase(original, replacement) {
+      if (original === original.toUpperCase()) return replacement.toUpperCase();
+      if (original[0] === original[0].toUpperCase()) {
+        return replacement[0].toUpperCase() + replacement.slice(1);
+      }
+      return replacement;
+    }
+
+    function recordChange(stats, changes, category, label) {
+      stats[category] += 1;
+      const existing = changes.find((change) => change.label === label);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        changes.push({ label, count: 1 });
+      }
+    }
+
+    function splitEmDashes(text, stats, changes) {
+      const parts = text.split(/\s*\u2014\s*/);
+      let output = parts[0];
+
+      for (let index = 1; index < parts.length; index += 1) {
+        const left = output.trimEnd();
+        const right = parts[index].trimStart();
+        const isLongClause = left.length >= 25
+          && right.length >= 25
+          && !/^(and|but|or|especially|including|which|who)\b/i.test(right);
+        const cleanLeft = left.replace(/[.!?;:,]+\s*$/, "");
+
+        if (isLongClause) {
+          output = `${cleanLeft}. ${right}`;
+          recordChange(stats, changes, "dashSplits", "Split a long em-dash clause into a new sentence");
+        } else {
+          output = `${cleanLeft}, ${right}`;
+          recordChange(stats, changes, "dashSoftened", "Replaced a short em dash with a comma");
+        }
+      }
+
+      return output;
+    }
+
+    function splitLongSentences(text, stats, changes) {
+      return text.replace(/([^.!?;\n]{35,});\s+([^.!?;\n]{30,})/g, (match, firstPart, secondPart) => {
+        if (match.length < 90) return match;
+        recordChange(stats, changes, "longSentences", "Split a long semicolon-linked sentence");
+        return `${firstPart.trimEnd()}. ${secondPart.trimStart()}`;
+      });
+    }
+
+    function capitaliseSentenceStarts(text) {
+      return text.replace(/(^|[.!?]\s+)([a-z])/g, (match, lead, firstLetter) => `${lead}${firstLetter.toUpperCase()}`);
+    }
+
+    function humanise(text) {
+      const stats = {
+        negative: 0,
+        ingClauses: 0,
+        filler: 0,
+        puffed: 0,
+        transitions: 0,
+        openerVariations: 0,
+        dashSplits: 0,
+        dashSoftened: 0,
+        longSentences: 0,
+        contractions: 0,
+        buzzwords: 0
+      };
+      const changes = [];
+      let output = text;
+
+      output = output.replace(/\bIt(?:'s| is) not just (about )?(.+?),\s*it(?:'s| is) (about )?(.+?)([.!?])/gi, (match, firstAbout, firstPart, secondAbout, secondPart, punctuation) => {
+        recordChange(stats, changes, "negative", "Rewrote “It's not just X, it's Y” as a direct statement");
+        if (firstAbout || secondAbout) {
+          return `It is about ${firstPart} and ${secondPart}${punctuation}`;
+        }
+        return `It's both ${firstPart} and ${secondPart}${punctuation}`;
+      });
+
+      output = output.replace(/\bnot only\s+(.+?),\s*but also\s+(.+?)([.!?])/gi, (match, firstPart, secondPart, punctuation) => {
+        if (/^(do|does|did|is|are|can|could|will|would|should|has|have)\b/i.test(firstPart)) return match;
+        recordChange(stats, changes, "negative", "Rewrote “not only X, but also Y” as a direct statement");
+        return `both ${firstPart} and ${secondPart}${punctuation}`;
+      });
+
+      output = output.replace(/(^|[.!?]\s*)in today's fast-paced world,\s*/gi, (match, lead) => {
+        recordChange(stats, changes, "filler", "Cut the filler opener “In today's fast-paced world”");
+        return lead;
+      });
+      output = output.replace(/(^|[.!?]\s*)it is important to note that\s*/gi, (match, lead) => {
+        recordChange(stats, changes, "filler", "Cut the filler phrase “It is important to note that”");
+        return lead;
+      });
+
+      output = output.replace(/\bserves as a testament to\b/gi, (original) => {
+        recordChange(stats, changes, "puffed", "Simplified “serves as a testament to” to “shows”");
+        return preserveCase(original, "shows");
+      });
+      output = output.replace(/\bplays a (?:pivotal|crucial) role in\b/gi, (original) => {
+        recordChange(stats, changes, "puffed", `Simplified “${original}” to “is key to”`);
+        return preserveCase(original, "is key to");
+      });
+      output = output.replace(/\ba rich tapestry of\b/gi, (original) => {
+        recordChange(stats, changes, "puffed", "Simplified “a rich tapestry of” to “a range of”");
+        return preserveCase(original, "a range of");
+      });
+
+      output = output.replace(/,\s*(highlighting|underscoring|showcasing|ensuring|fostering)\b[^.!?]*(?=[.!?]|$)/gi, (original, verb) => {
+        recordChange(stats, changes, "ingClauses", `Trimmed the trailing “${verb}” clause`);
+        return "";
+      });
+
+      output = output.replace(/(^|[.!?]\s+)(Moreover|Furthermore|Additionally|Consequently|In conclusion),\s*/gi, (match, lead, transition) => {
+        const key = transition.toLowerCase();
+        const replacement = key === "consequently" ? "So, " : key === "in conclusion" ? "Overall, " : "";
+        const action = replacement ? `Replaced “${transition}” with “${replacement.trim().replace(",", "")}”` : `Removed “${transition}”`;
+        recordChange(stats, changes, "transitions", action);
+        return `${lead}${replacement}`;
+      });
+
+      const openerCounts = new Map();
+      output = output.replace(/(^|[.!?]\s+)(Also|Plus)\b/gi, (match, lead, opener) => {
+        const key = opener.toLowerCase();
+        const seen = openerCounts.get(key) || 0;
+        openerCounts.set(key, seen + 1);
+        if (seen === 0) return match;
+
+        const replacement = key === "also" ? "Plus" : "Also";
+        recordChange(stats, changes, "openerVariations", `Varied repeated opener “${opener}” to “${replacement}”`);
+        return `${lead}${replacement}`;
+      });
+
+      output = splitEmDashes(output, stats, changes);
+      output = splitLongSentences(output, stats, changes);
+
+      for (const item of buzzwordReplacements) {
+        output = output.replace(item.pattern, (original) => {
+          const replacement = preserveCase(original, item.replacement);
+          recordChange(stats, changes, "buzzwords", `Replaced “${original}” with “${replacement}”`);
+          return replacement;
+        });
+      }
+
+      for (const item of contractions) {
+        output = output.replace(item.pattern, (original) => {
+          const replacement = preserveCase(original, item.replacement);
+          recordChange(stats, changes, "contractions", `Changed “${original}” to “${replacement}”`);
+          return replacement;
+        });
+      }
+
+      output = output.replace(/,\s*([.!?;:])/g, "$1").replace(/,\s*,+/g, ",");
+      output = capitaliseSentenceStarts(output);
+      return { output, stats, changes };
+    }
+
+    function renderChanges(stats, changes) {
+      badgeList.replaceChildren();
+      changeList.replaceChildren();
+
+      if (changes.length === 0) {
+        const badge = document.createElement("li");
+        badge.textContent = "No giveaways found";
+        badgeList.append(badge);
+        const entry = document.createElement("li");
+        entry.textContent = "No changes were needed. Your original wording was kept.";
+        changeList.append(entry);
+        return;
+      }
+
+      const categories = [
+        ["negative", "negative parallelism", "rewritten"],
+        ["ingClauses", "-ing clause", "trimmed"],
+        ["filler", "filler phrase", "cut"],
+        ["puffed", "puffed-up phrase", "simplified"],
+        ["transitions", "robotic transition", "revised"],
+        ["openerVariations", "repeated opener", "varied"],
+        ["dashSplits", "em-dash split", "made"],
+        ["dashSoftened", "em dash", "softened"],
+        ["longSentences", "long sentence", "split"],
+        ["contractions", "stiff phrase", "tightened"],
+        ["buzzwords", "AI word", "replaced"]
+      ];
+
+      for (const [key, name, action] of categories) {
+        const count = stats[key];
+        if (!count) continue;
+
+        const badge = document.createElement("li");
+        const plural = count === 1 ? "" : "s";
+        badge.textContent = `${formatCount(count)} ${name}${plural} ${action}`;
+        badgeList.append(badge);
+      }
+
+      for (const change of changes) {
+        const detail = change.count > 1 ? ` (${formatCount(change.count)})` : "";
+        const entry = document.createElement("li");
+        entry.textContent = `${change.label}${detail}`;
+        changeList.append(entry);
+      }
+    }
+
+    function updateWordCounts() {
+      inputCount.textContent = `${formatCount(countWords(sourceText.value))} words`;
+      outputCount.textContent = `${formatCount(countWords(resultText.value))} words`;
+    }
+
+    function runHumaniser() {
+      const original = sourceText.value.trim();
+      if (!original) {
+        statusMessage.textContent = "Add some text first.";
+        sourceText.focus();
+        return;
+      }
+
+      const result = humanise(original);
+      resultText.value = result.output;
+      renderChanges(result.stats, result.changes);
+      updateWordCounts();
+      copyButton.disabled = false;
+      statusMessage.textContent = "Done. Review the changes before you copy.";
+    }
+
+    sourceText.addEventListener("input", () => {
+      updateWordCounts();
+      resultText.value = "";
+      copyButton.disabled = true;
+      badgeList.replaceChildren();
+      changeList.replaceChildren();
+      const badge = document.createElement("li");
+      badge.textContent = "Run the tool to check your text";
+      badgeList.append(badge);
+      const entry = document.createElement("li");
+      entry.textContent = "Your edits will be listed here, so you can see exactly what changed.";
+      changeList.append(entry);
+      statusMessage.textContent = "";
+      updateWordCounts();
+    });
+
+    humaniseButton.addEventListener("click", runHumaniser);
+
+    sampleButton.addEventListener("click", () => {
+      sourceText.value = [
+        "In today's fast-paced world, it is important to note that the plan is not only ambitious, but also practical.",
+        "It's not just about speed, it's about helping people make better choices.",
+        "A shared writing guide serves as a testament to clear standards and plays a pivotal role in shaping daily work, showcasing examples that save time.",
+        "It brings a rich tapestry of voices together, highlighting the ideas that matter and ensuring that everyone understands them.",
+        "Moreover, teams do not need more polish \u2014 they need clarity and a direct way to share it.",
+        "Furthermore, the guide does not replace judgment \u2014 it is a practical aid people can use.",
+        "Consequently, teams spend less time rewriting, fostering better collaboration.",
+        "In conclusion, a clear plan helps teams delve into crucial details in order to share them and underscores their shared priorities.",
+        "The guide gives people a consistent starting point; they can still adapt it to each team's needs.",
+        "Also, teams can put the guide to work. Also, they can make it their own."
+      ].join(" ");
+      updateWordCounts();
+      runHumaniser();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(resultText.value);
+        } else {
+          resultText.focus();
+          resultText.select();
+          const copied = document.execCommand("copy");
+          resultText.setSelectionRange(0, 0);
+          if (!copied) throw new Error("Copy command was not available.");
+        }
+        statusMessage.textContent = "Result copied.";
+      } catch {
+        statusMessage.textContent = "Could not copy automatically. Select the result and copy it.";
+      }
+    });
+
+    updateWordCounts();
+
+    const introOverlay = document.querySelector("#intro-overlay");
+    const skipIntroButton = document.querySelector("#skip-intro");
+    const replayIntroLink = document.querySelector("#replay-intro");
+    const pageSections = document.querySelectorAll("body > header, body > main, body > footer");
+    const introStorageKey = "plainspeak-intro-played";
+    const introDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 3200;
+    let introTimer = null;
+
+    function hasPlayedIntro() {
+      try {
+        return sessionStorage.getItem(introStorageKey) === "true";
+      } catch (error) {
+        console.warn("PlainSpeak could not read the intro preference from session storage.", error);
+        return false;
+      }
+    }
+
+    function markIntroPlayed() {
+      try {
+        sessionStorage.setItem(introStorageKey, "true");
+      } catch (error) {
+        console.warn("PlainSpeak could not save the intro preference to session storage.", error);
+      }
+    }
+
+    function finishIntro() {
+      if (introTimer !== null) {
+        window.clearTimeout(introTimer);
+        introTimer = null;
+      }
+
+      introOverlay.classList.remove("is-active");
+      introOverlay.hidden = true;
+      introOverlay.setAttribute("aria-hidden", "true");
+      pageSections.forEach((section) => {
+        section.inert = false;
+      });
+      sourceText.focus({ preventScroll: true });
+    }
+
+    function startIntro() {
+      if (introTimer !== null) window.clearTimeout(introTimer);
+
+      markIntroPlayed();
+      introOverlay.hidden = false;
+      introOverlay.setAttribute("aria-hidden", "false");
+      introOverlay.classList.add("is-active");
+      pageSections.forEach((section) => {
+        section.inert = true;
+      });
+      skipIntroButton.focus({ preventScroll: true });
+      introTimer = window.setTimeout(finishIntro, introDuration);
+    }
+
+    skipIntroButton.addEventListener("click", finishIntro);
+    replayIntroLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      startIntro();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !introOverlay.hidden) finishIntro();
+    });
+
+    if (!hasPlayedIntro()) startIntro();
+  </script>
+</body>
+</html>

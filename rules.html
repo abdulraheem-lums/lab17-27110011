@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F7F4">
+  <meta name="description" content="See the writing habits PlainSpeak catches and how it rewrites them.">
+  <title>PlainSpeak Rules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #1A1A1A;
+      --muted: #696962;
+      --accent: #2D5A27;
+      --highlight: #E8F0E6;
+      --line: #E2E0D8;
+      --radius: 8px;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--paper);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner,
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      gap: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--ink);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    main {
+      padding: 72px 0 80px;
+    }
+
+    .hero {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(46px, 7vw, 72px);
+      line-height: 0.98;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rule-card {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .rule-card h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .rule-description {
+      min-height: 42px;
+      margin: 10px 0 20px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .example {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .example-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .example p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .plain-example {
+      background: var(--highlight);
+      border-radius: var(--radius);
+      margin-top: 2px;
+      padding: 14px;
+    }
+
+    .plain-example .example-label {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 22px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 32px, 560px);
+      }
+
+      main {
+        padding: 52px 0 58px;
+      }
+
+      .rules-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .rule-card {
+        padding: 18px;
+      }
+
+      .rule-description {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .shell {
+        width: calc(100% - 24px);
+      }
+
+      .topbar {
+        height: 66px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="wordmark" href="index.html" aria-label="PlainSpeak home">Plain<span>Speak</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rules.html" aria-current="page">Rules</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">PlainSpeak, explained</p>
+      <h1 id="page-title">Keep the point. Lose the tells.</h1>
+      <p class="hero-copy">PlainSpeak looks for padded phrases, mechanical transitions, and sentence patterns that get in the way. It makes direct edits in your browser and leaves the meaning intact.</p>
+    </section>
+
+    <section class="rules-grid" aria-label="Writing habits PlainSpeak detects">
+      <article class="rule-card">
+        <h2>Negative Parallelisms</h2>
+        <p class="rule-description">Turn a contrast framed as “not just this, but that” into one clear statement.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>The plan is not only ambitious, but also practical.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>The plan is both ambitious and practical.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h2>Superficial -ing Endings</h2>
+        <p class="rule-description">Cut a trailing participial clause that adds a claim instead of finishing the sentence.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>The change improved response times, highlighting the team's progress.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>The change improved response times.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h2>Puffed-Up Significance</h2>
+        <p class="rule-description">Replace grand claims and throat-clearing openers with the point itself.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>In today's fast-paced world, it is important to note that a rich tapestry of voices serves as a testament to teamwork.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>A range of voices shows teamwork.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h2>Robotic Transitions</h2>
+        <p class="rule-description">Drop formulaic signposts or replace them with a transition that earns its place.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>Moreover, the plan is clear. Consequently, teams can act.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>The plan is clear. So, teams can act.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h2>Em-Dash Overuse</h2>
+        <p class="rule-description">Give a long second thought its own sentence. The bracketed note marks the dash in this example.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>The team needs a clear plan and a shared goal [long dash] both can reduce delays and confusion.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>The team needs a clear plan and a shared goal. Both can reduce delays and confusion.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <h2>Stiff Phrasing</h2>
+        <p class="rule-description">Trade formal constructions for natural contractions and shorter wording.</p>
+        <div class="example">
+          <span class="example-label">AI Version</span>
+          <p>It is useful to review the plan in order to avoid delays. Teams do not need a long report.</p>
+        </div>
+        <div class="example plain-example">
+          <span class="example-label">PlainSpeak Version</span>
+          <p>It's useful to review the plan to avoid delays. Teams don't need a long report.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">PlainSpeak. Clear writing, less noise.</div>
+  </footer>
+</body>
+</html>
