@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#F8F7F4">
   <meta name="description" content="Make AI-written text sound clear, direct, and human.">
   <title>PlainSpeak | Write like a person, not a prompt.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%232D5A27'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='46' fill='%23F8F7F4'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -261,6 +262,13 @@
     .button-primary:hover:not(:disabled) {
       border-color: #21451D;
       background: #21451D;
+    }
+
+    .shortcut-hint {
+      margin-left: -6px;
+      color: var(--muted);
+      font-size: 10px;
+      white-space: nowrap;
     }
 
     .button-quiet {
@@ -726,6 +734,7 @@
       </div>
       <div class="tool-actions">
         <button class="button-primary" id="humanise-button" type="button">Humanise Text</button>
+        <span class="shortcut-hint" title="Press Ctrl+Enter, or Cmd+Enter on Mac">(Ctrl+Enter)</span>
         <button class="button-clear" id="clear-button" type="button">Clear</button>
         <button id="copy-button" type="button" disabled>Copy Result</button>
         <button class="button-quiet" id="sample-button" type="button">Load Sample AI Text</button>
@@ -1101,6 +1110,13 @@
       changeList.append(entry);
       statusMessage.textContent = "";
       updateWordCounts();
+    });
+
+    sourceText.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        runHumaniser();
+      }
     });
 
     humaniseButton.addEventListener("click", runHumaniser);
